@@ -2,6 +2,13 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.3] - 2026-12-09
+
+### Fixar
+- Rätta integritetspolicyn för UBF Utskick (ubf-message-dispatcher) så att den stämmer med tillägget v1.23.1 och dess Cloud Functions: utskicksloggen i Firestore (`smsLogs` och `emailLogs`) utan meddelandetext, gallringen av loggen och dagsräknarna efter 12 månader, vem som kan läsa dem, e-post via Infobip i stället för Gmail API, MMD005 och MMD006 som källa i drift, utskick av inloggningsuppgifter, PDF-rapporten, lagringen i webbläsaren och förklaringar av behörigheterna och adresserna i manifestet. Mallarna, lagringen av elevdata i Firestore, den dagliga synken och Google Analytics, som tillägget inte har, är borttagna
+- Lägg till UBF Utskick i dokumenttabellen i README
+- Utskicksloggens äldre poster har inte längre någon meddelandetext och gallras efter 12 månader, efter engångsjobbet 2026-12-09
+
 ## [1.1.2] - 2026-12-09
 
 ### Fixar
