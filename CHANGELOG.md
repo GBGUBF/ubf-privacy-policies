@@ -2,6 +2,11 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.2] - 2026-12-09
+
+### Fixar
+- Rätta integritetspolicyn för UBF Adminverktyg (ubf-admin-console) så att den stämmer med tillägget v1.18.0: behörigheterna `activeTab` och `scripting` och värdbehörigheten för ServiceNow (`contextMenus` borttagen), läsningen av ServiceNow-sidan och MMD-uppslaget, Limbo-verktyget, inloggningen via UBF Auth API, Firestore-samlingarna, e-posten via Infobip, lagringen i webbläsaren och loggarnas pseudonymer. Organisationsöversikten, cachen av organisationsdata och Gmail API, som tillägget inte längre har, är borttagna
+
 ## [1.1.1] - 2026-12-09
 
 ### Fixar
