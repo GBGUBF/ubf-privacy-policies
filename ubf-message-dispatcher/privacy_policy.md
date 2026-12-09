@@ -1,6 +1,6 @@
 # Privacy Policy - UBF Utskick
 
-**Last updated:** December 9, 2026 (applies to version 1.23.0 and later)
+**Last updated:** December 9, 2026 (applies to version 1.23.1 and later)
 
 ## Overview
 
@@ -35,7 +35,8 @@ Only staff with access to the school, as determined by UBF Auth API, can use the
 
 - No browsing history and no content from web pages. The extension has no host permissions and cannot read any web page
 - No cookies
-- No analytics in the published extension (see "Analytics")
+- No analytics. The extension has no Google Analytics or other usage statistics
+- No message texts in the send log
 - No national identity numbers (personnummer)
 
 ## How is the data used?
@@ -56,14 +57,15 @@ Data is used **only** for:
 | **Browser (`chrome.storage.local`)** | Refresh token from UBF Auth API | Until the session expires or the extension is removed |
 | **Browser (memory)** | Access token, school and class lists, recipients with private contact details, the spreadsheet's login details and the message | While the side panel is open |
 | **Browser (`localStorage`)** | Light or dark mode preference | Until the extension is removed |
-| **Firestore** `smsLogs` and `emailLogs` (Google Cloud project `ubf-message-dispatcher`) | One entry per message sent: the sender's email address, the SMS sender name or email sender address, the number of recipients, the time, Infobip's bulk ID (SMS), the number of successful and failed deliveries (email), and the first 150 characters of the message | Not deleted automatically; no retention period has been set |
-| **Firestore** (same project, one document per user) | The user's email address and, per channel (SMS, email and MMD lookup), the number used today, the date and the time of the last update | The counters start over each day. The document is not deleted automatically |
+| **Firestore** `smsLogs` and `emailLogs` (Google Cloud project `ubf-message-dispatcher`) | One entry per message sent: the sender's email address, the SMS sender name or email sender address, the number of recipients, the time, Infobip's bulk ID (SMS), and the number of successful and failed deliveries (email). No message text and no recipient | 12 months, then deleted automatically |
+| **Firestore** (same project, one document per user) | The user's email address and, per channel (SMS, email and MMD lookup), the number used today, the date and the time of the last update | The counters start over each day. The document is deleted automatically 12 months after its last update |
 | **Cloud Logging** | Events per request, with counts only. Recipients' addresses, phone numbers and message texts are not logged | According to the project's log retention |
 
 About the send log:
-- The extension sends one message at a time, so each entry concerns one recipient. The first 150 characters of the message can therefore contain the recipient's name, and in a login message also the recipient's username and email address. The recipient's phone number or email address is not stored as a separate field.
-- A password that follows `Lösen:`, `Lösenord:` or `Password:` in the message is replaced with `****` before the entry is saved. A password written in another way in a free-text message is not masked.
-- The send log and the daily counters can only be read by people who have been given access to the Google Cloud project. The extension and the Cloud Functions never read the send log, and the extension cannot read Firestore.
+- The extension sends one message at a time, so each entry concerns one message. The entry records who sent it, how many and when, but not to whom or what.
+- Each entry and each daily counter document has an expiry time 12 months ahead, and Firestore deletes it automatically after that time, normally within a day.
+- Entries written before the change in December 2026 also contain the first 150 characters of the message, with passwords masked, and have no expiry time. They are not covered by the automatic deletion and are being handled separately.
+- Only the project owner and the service's own service accounts can read the send log and the daily counters. The extension and the Cloud Functions never read the send log, and the extension cannot read Firestore.
 
 The Google token is cached by Chrome (`chrome.identity`). Contact details from MMD are not stored by the backend. Credentials for MMD, Infobip, UBF Data API and UBF Shared Workspace API are kept by the Cloud Functions and never reach the extension.
 
@@ -81,10 +83,6 @@ The Google token is cached by Chrome (`chrome.identity`). Contact details from M
 
 Email is sent through Infobip, not through the user's Gmail account, so messages do not appear in the user's Sent folder. All communication is encrypted via HTTPS. No data is sold or shared with other parties.
 
-## Analytics
-
-The extension's code contains optional support for Google Analytics 4 (Measurement Protocol). It is turned off in the version published in the Chrome Web Store, because the build includes no Google Analytics ID. The extension then sends nothing to Google Analytics and creates no analytics ID. If it were turned on, it would send a random installation ID, the school code and the number of recipients, but no names, addresses or message texts. This policy will be updated before analytics is turned on.
-
 ## Permissions
 
 The extension requests the following permissions:
@@ -97,7 +95,6 @@ The extension requests no host permissions and cannot read or change web pages. 
 The extension can only connect to the following addresses (`connect-src` in the manifest's Content Security Policy):
 - **`https://auth.digitalsupport.nu`:** UBF Auth API, for sign-in
 - **`https://europe-north1-ubf-message-dispatcher.cloudfunctions.net`:** The extension's Cloud Functions
-- **`https://www.google-analytics.com`:** Google Analytics, which is turned off in the published version (see "Analytics")
 
 ## Access control
 
