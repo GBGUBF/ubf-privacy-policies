@@ -12,6 +12,7 @@ Sidorna publiceras automatiskt via GitHub Pages på: https://gbgubf.github.io/ub
 | UBF Adminverktyg | [Privacy Policy](ubf-admin-console/privacy_policy.md) | — | — |
 | UBF Appbutik | [Privacy Policy](ubf-appstore/privacy_policy.md) | — | — |
 | UBF Klasslistor | [Privacy Policy](ubf-student-list-generator/privacy_policy.md) | — | — |
+| UBF Utskick | [Privacy Policy](ubf-message-dispatcher/privacy_policy.md) | — | — |
 | UBF Auth API | [Privacy Policy](ubf-auth-api/privacy_policy.md) | [Terms of Service](ubf-auth-api/terms_of_service.md) | — |
 
 ## Hur man lägger till en ny policy
