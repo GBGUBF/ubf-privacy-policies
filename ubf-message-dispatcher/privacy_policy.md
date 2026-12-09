@@ -64,7 +64,7 @@ Data is used **only** for:
 About the send log:
 - The extension sends one message at a time, so each entry concerns one message. The entry records who sent it, how many and when, but not to whom or what.
 - Each entry and each daily counter document has an expiry time 12 months ahead, and Firestore deletes it automatically after that time, normally within a day.
-- Entries written before the change in December 2026 also contain the first 150 characters of the message, with passwords masked, and have no expiry time. They are not covered by the automatic deletion and are being handled separately.
+- Entries written before the change in December 2026 used to contain the first 150 characters of the message. That text was removed from all of them on 9 December 2026, and they were given an expiry time 12 months after they were written, so they are deleted automatically in the same way.
 - Only the project owner and the service's own service accounts can read the send log and the daily counters. The extension and the Cloud Functions never read the send log, and the extension cannot read Firestore.
 
 The Google token is cached by Chrome (`chrome.identity`). Contact details from MMD are not stored by the backend. Credentials for MMD, Infobip, UBF Data API and UBF Shared Workspace API are kept by the Cloud Functions and never reach the extension.
