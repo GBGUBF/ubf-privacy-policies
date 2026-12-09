@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.1] - 2026-12-09
+
+### Fixar
+- Rätta integritetspolicyn för UBF Appbutik (ubf-appstore) så att den stämmer med tillägget v1.8.0: installationsloggen i Firestore och vad den innehåller, inloggningen via UBF Auth API, gruppmedlemskap via UBF Shared Workspace API, lagringen i webbläsaren och att namn och profilbild inte visas
+- Lägg till UBF Appbutik i dokumenttabellen i README
+
 ## [1.1.0] - 2026-08-04
 
 ### Nya dokument
