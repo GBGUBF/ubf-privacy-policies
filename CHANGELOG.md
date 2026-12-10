@@ -2,6 +2,11 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.4] - 2026-12-10
+
+### Fixar
+- Rätta integritetspolicyn för UBF Appbutik (ubf-appstore): installationsloggen i Firestore sparas i 12 månader och gallras sedan automatiskt, i stället för att sparas utan lagringstid. Gäller från Appbutiken 1.9.0 (functions 1.2.0) med TTL-policyn i Firestore
+
 ## [1.1.3] - 2026-12-09
 
 ### Fixar

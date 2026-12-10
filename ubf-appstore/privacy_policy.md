@@ -1,6 +1,6 @@
 # Privacy Policy - UBF Appbutik
 
-**Last updated:** December 9, 2026
+**Last updated:** December 10, 2026
 
 ## Overview
 
@@ -37,7 +37,7 @@ Data is used **only** for:
 | **Browser (`chrome.storage.local`)** | Session token from UBF Auth API | Until the user is inactive for 8 hours or the extension is removed |
 | **Browser (memory)** | Access token and the app list | While the side panel is open |
 | **Browser (`localStorage`)** | Light or dark mode preference | Until the extension is removed |
-| **Firestore** (Google Cloud project `ubf-appstore`, region europe-north1) | Install log (see above) | Not deleted automatically; no retention period has been set |
+| **Firestore** (Google Cloud project `ubf-appstore`, region europe-north1) | Install log (see above) | 12 months. Each entry is then deleted automatically, normally within 24 hours |
 | **Google Workspace** | Membership in the app's Google Group | Until the user uninstalls the app |
 
 The Google token is cached by Chrome (`chrome.identity`). The install log can only be read by the service's Cloud Functions, not by the extension or other clients.
