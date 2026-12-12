@@ -2,6 +2,11 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.6] - 2026-12-12
+
+### Fixar
+- Rätta integritetspolicyn för Alma (ubf-chatbot-clients) så att den stämmer med tillägget från och med 1.26.3: markerad text från "Fråga Alma" sparas i `chrome.storage.session`, bara i minnet, i stället för i `chrome.storage.local`. Den raderas när den har skickats, töms när webbläsaren stängs och slängs i stället för att skickas om användaren är utloggad, och text som äldre versioner lämnade i `chrome.storage.local` tas bort när panelen öppnas. Googles favicon-tjänst (`www.google.com/s2/favicons`) är borttagen ur tredje parter och adresserna, eftersom tillägget bara visar bundlade ikoner och ett monogram för okända domäner
+
 ## [1.1.5] - 2026-12-12
 
 ### Fixar
