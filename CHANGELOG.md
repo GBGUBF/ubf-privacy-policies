@@ -6,6 +6,7 @@ Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
 ### Fixar
 - Rätta integritetspolicyn för Alma (ubf-chatbot-clients) så att den stämmer med tillägget v1.26.2 och backend v3.0.1: refresh-token och markerad text i `chrome.storage.local`, temat i `localStorage`, behörigheten `contextMenus` och "Fråga Alma", röstinmatningen via Chromes taligenkänning, uppläsningen, tummen upp och ner, utskickskorten för administratörer och PDF-exporten. Lagringen beskrivs som den är: samtalen i Firestore `conversations` raderas ett dygn efter senaste meddelandet, användarkontexten cachas i ubf-auth-api, interaktionsloggen ligger 30 dagar i Cloud Logging och 12 månader i BigQuery, och maskeringen av personnummer och hälsouppgifter gäller från 10 december 2026. Tredje parter som saknades är tillagda (bland annat Gemini med global endpoint, text-till-tal i us-central1, DLP, Vertex AI Search, UBF MCP, UBF Messaging och Infobip, Google Fonts, Googles favicon-tjänst och Cloud Storage). Firestore `chatLogs` med 90 dagars lagring, Gmail API, profilbilden och påståendet om Cloud Run IAM, som inte stämmer, är borttagna
+- Rätta lagringstiden i Almas användarvillkor och supportsida: samtalen raderas efter ungefär ett dygn och interaktionsloggen efter 12 månader, i stället för 90 dagar
 
 ## [1.1.4] - 2026-12-10
 

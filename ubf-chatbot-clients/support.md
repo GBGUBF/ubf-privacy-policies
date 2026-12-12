@@ -40,7 +40,7 @@ Alma is intended for general educational, administrative, and creative assistanc
 Alma uses Google Gemini AI technology. While highly capable, AI models can sometimes generate incorrect or misleading answers. Always double-check facts and verify important information before using it for official purposes or schoolwork.
 
 ### 5. How long are conversation logs kept?
-Conversation logs are retained for operational monitoring, troubleshooting, and safety auditing for up to **90 days**, after which they are automatically deleted or anonymized.
+Conversations are deleted about one day after the last message. Interaction logs are kept for troubleshooting and service improvement for up to **12 months**, with personal identity numbers and health information removed from 10 December 2026, and are then deleted automatically. See the [Privacy Policy](privacy_policy.md) for details.
 
 ---
 
