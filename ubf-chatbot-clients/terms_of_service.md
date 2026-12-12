@@ -40,7 +40,7 @@ To provide functionality across Chrome Extension and Google Chat interfaces, Alm
 - Administrative access rights may be revoked at any time by Utbildningsförvaltningen or system administrators.
 
 ## 8. Data Retention & Privacy
-- **Conversation Logs:** Interaction logs and prompt history are retained for auditing, troubleshooting, and service improvement purposes for up to **90 days**, after which they are automatically purged or anonymized.
+- **Conversation Logs:** Conversations are deleted about one day after the last message. Interaction logs are kept for troubleshooting and service improvement for up to **12 months**, with personal identity numbers and health information removed from 10 December 2026, and are then deleted automatically. See the [Privacy Policy](privacy_policy.md) for details.
 - Data processing complies with applicable privacy legislation and Gothenburg Municipality data governance standards.
 
 ## 9. Limitation of Liability
