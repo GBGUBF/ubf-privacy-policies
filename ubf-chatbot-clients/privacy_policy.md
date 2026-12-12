@@ -1,6 +1,6 @@
 # Privacy Policy - Alma (UBF Chatbot)
 
-**Last updated:** December 12, 2026 (applies to the Chrome extension version 1.26.2 and later, and the Alma backend version 3.0.1 and later)
+**Last updated:** December 12, 2026 (applies to the Chrome extension version 1.26.3 and later, and the Alma backend version 3.0.1 and later)
 
 ## Overview
 
@@ -61,7 +61,7 @@ The extension's voice input uses the speech recognition built into Chrome (Web S
 | Storage | Data | Retention |
 |---------|------|-----------|
 | **Browser (`chrome.storage.local`)** | Refresh token from UBF Auth API | Until the session expires, the user signs out or the extension is removed |
-| **Browser (`chrome.storage.local`)** | Text selected with "Fråga Alma", until it has been sent | Removed when it has been sent. If the user is not signed in, it stays until the user signs in or the extension is removed |
+| **Browser (`chrome.storage.session`, in memory only)** | Text selected with "Fråga Alma", until it has been sent | Removed when it has been sent, and cleared when the browser is closed. If the user is not signed in, the text is discarded instead of sent. Text that earlier versions of the extension left in `chrome.storage.local` is removed when the side panel is opened |
 | **Browser (memory)** | Access token, email address, role and the conversation | While the side panel is open |
 | **Browser (`localStorage`)** | Light, dark or system theme | Until the extension is removed |
 | **Firestore** `conversations` (Google Cloud project `ubf-chatbot`, europe-north1) | The user's email address and the conversation: the questions, with personal identity numbers and health information removed, and Alma's answers | Deleted in the nightly clean-up once 24 hours have passed since the last message, so normally within two days |
@@ -95,7 +95,6 @@ The Google token is cached by Chrome (`chrome.identity`). Credentials for MMD, S
 | **UBF Messaging and Infobip** (Alma administrators only) | Delivering SMS and email that the user has confirmed | Recipient's name, phone number or email address, subject and text |
 | **Google speech recognition** (through Chrome) | Voice input | The user's speech |
 | **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) | Fonts in the extension | No user data. Google sees the user's IP address |
-| **Google favicon service** (`www.google.com/s2/favicons`) | Small icons next to the sources Alma refers to | The domain name of a source in Alma's answer, not the pages the user visits. Google sees the user's IP address |
 | **Google Cloud Storage** (`storage.googleapis.com/ubf-school-logos`) | School logo in a PDF | The school code |
 | **Google Chat** (Google Chat app only) | Delivering messages | The user's messages and Alma's answers |
 
@@ -118,7 +117,6 @@ The extension connects to the following addresses:
 - **`https://auth.digitalsupport.nu`:** UBF Auth API, for sign-in
 - **`https://chatbot.digitalsupport.nu`:** The Alma service
 - **`https://fonts.googleapis.com` and `https://fonts.gstatic.com`:** Google Fonts
-- **`https://www.google.com/s2/favicons`:** Icons for sources
 - **`https://storage.googleapis.com/ubf-school-logos`:** School logos for PDF export
 
 ## Access control
