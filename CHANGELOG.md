@@ -2,6 +2,13 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.8] - 2026-12-15
+
+### Fixar
+- Rätta integritetspolicyn för UBF Klasslistor (ubf-student-list-generator) så att den stämmer med tillägget från och med 1.20.0: klasslistorna sparas inte i någon databas eller i webbläsaren, och cachen i Firestore, den dagliga synken och inloggningsstatusen som sparades i en timme är borttagna ur texten. Refresh-tokenet i `chrome.storage.local`, sessionen som upphör efter 8 timmar utan användning och senast 7 dagar från inloggningen, installations-id:t och temat är tillagda. Tillägget har ingen utloggning, eftersom inloggningen följer Chrome-profilen
+- Lägg till användningsstatistiken i Google Analytics 4 med händelserna och vad de innehåller, uppgifterna om den inloggade användaren, exportformaten och deras innehåll, de tekniska loggarna i 30 dagar, där e-postadresserna i en klass kan förekomma, och säkerhetskopian av den raderade Firestore-cachen
+- Lägg till UBF Auth API, tilläggets Cloud Functions, UBF Data Platform, UBF Shared Workspace API, Google Analytics 4 och Cloud Storage som mottagare, och ta bort Google Drive API, som tillägget inte anropar. Skilj Chrome-behörigheterna från OAuth-behörigheterna och lista adresserna i manifestets CSP
+
 ## [1.1.7] - 2026-12-15
 
 ### Fixar
