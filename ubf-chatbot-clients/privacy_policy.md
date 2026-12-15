@@ -1,6 +1,6 @@
 # Privacy Policy - Alma (UBF Chatbot)
 
-**Last updated:** December 12, 2026 (applies to the Chrome extension version 1.26.3 and later, and the Alma backend version 3.0.1 and later)
+**Last updated:** December 15, 2026 (applies to the Chrome extension version 2.0.0 and later, and the Alma backend version 3.0.1 and later)
 
 ## Overview
 
@@ -15,14 +15,14 @@ Both clients use the same backend, the Alma service (`chatbot.digitalsupport.nu`
 ## What data is collected?
 
 **About the signed-in user:**
-- Email address, through the Google scopes `openid`, `userinfo.email` and `userinfo.profile` (Chrome extension) or from Google Chat (Google Chat app). The extension shows the email address in its header. It does not show the user's name or profile picture
+- Email address, through the Google scopes `openid`, `userinfo.email` and `userinfo.profile` (Chrome extension) or from Google Chat (Google Chat app). The extension greets the user by first name, which it takes from the email address. It does not show the email address or the user's profile picture
 - Role (student, staff or blocked) and permissions, as determined by UBF Auth API from Google Groups membership
 - Information about the user that Alma needs to answer, fetched from Göteborgs Stad's master data (MMD). For a student this can be school, programme, mentor, courses and grades. For staff it can be organisation, unit, manager, school units and the courses they teach
 
 **What the user sends to Alma:**
 - Questions and the conversation history
 - Text that the user has selected on a web page, when the user right-clicks it and chooses **"Fråga Alma"**. The extension sends the selected text as a question
-- Speech, when the user uses voice input (see "Voice input")
+- Text from voice input, when the user has spoken a question and sends it (see "Voice input")
 - Thumbs up or thumbs down on an answer
 - Text that the user asks Alma to read aloud
 - For Alma administrators only: the recipient, phone number or email address, subject and text in a message card that the user has checked and confirmed
@@ -43,29 +43,30 @@ Both clients use the same backend, the Alma service (`chatbot.digitalsupport.nu`
 ## How is the data used?
 
 Data is used **only** for:
-- **Sign-in:** The extension gets a Google token through `chrome.identity` and exchanges it for a token from UBF Auth API (`auth.digitalsupport.nu`). Only that token is sent to the Alma service, never the Google token. The Google Chat app is signed in through Google Chat.
+- **Sign-in:** The extension gets a Google token through `chrome.identity` and exchanges it for a token from UBF Auth API (`auth.digitalsupport.nu`). Only that token is sent to the Alma service, never the Google token. The extension has no sign-out button, because the sign-in follows the user's Chrome profile. When a session has ended, the extension can sign the user in again automatically with the account in the Chrome profile. The Google Chat app is signed in through Google Chat.
 - **Answering questions:** The question, the recent conversation history and the information about the user are sent to Google Gemini, which writes the answer. Alma looks up information through UBF's tool service (UBF MCP) on behalf of the signed-in user.
 - **Reading answers aloud:** When the user chooses to listen to an answer, the text is sent to the Alma service, which creates the sound with Google Gemini text-to-speech.
 - **Sending messages (Alma administrators only):** When Alma suggests an SMS or email, the user checks and edits it in a message card. Nothing is sent until the user confirms. The message is sent through UBF Messaging, which delivers it through Infobip. An SMS is sent as RCS where the recipient's phone supports it, otherwise as SMS.
-- **PDF export:** Class lists and study plans can be downloaded as PDF. The PDF is created in the browser and saved on the user's computer. To add the school's logo, the extension fetches the logo from Google Cloud Storage with the school code in the address. The PDF is not stored by the service.
+- **PDF export:** Class lists and study plans can be downloaded as PDF. The PDF is created in the browser and saved on the user's computer. To add the school's logo, the extension fetches the logo from Google Cloud Storage with the school's code, or a shortened school name, in the address. The PDF is not stored by the service.
 - **Quality and troubleshooting:** Conversations and feedback are logged, so that UBF can find errors and improve Alma.
 
 Data is **never** used for advertising or marketing, and UBF does not use the conversations to train AI models.
 
 ## Voice input
 
-The extension's voice input uses the speech recognition built into Chrome (Web Speech API). Alma does not ask Chrome to recognise the speech on the device, so Chrome sends the sound to Google's speech recognition service, which returns the text. The text is then sent to Alma like a typed question. The microphone is only used while voice input is on.
+The extension's voice input uses the speech recognition built into Chrome (Web Speech API). Alma does not ask Chrome to recognise the speech on the device, so Chrome sends the sound to Google's speech recognition service, which returns the text. The text is placed in the input field, where the user can change it, and is not sent to Alma until the user sends it. The microphone is only used while voice input is on.
 
 ## Where is data stored?
 
 | Storage | Data | Retention |
 |---------|------|-----------|
-| **Browser (`chrome.storage.local`)** | Refresh token from UBF Auth API | Until the session expires, the user signs out or the extension is removed |
+| **Browser (`chrome.storage.local`)** | Refresh token from UBF Auth API | Kept when Chrome is restarted. The session ends after 7 days without use, and at the latest 30 days after sign-in. The token is then removed or replaced the next time the side panel is opened. It is also removed when the extension is removed |
 | **Browser (`chrome.storage.session`, in memory only)** | Text selected with "Fråga Alma", until it has been sent | Removed when it has been sent, and cleared when the browser is closed. If the user is not signed in, the text is discarded instead of sent. Text that earlier versions of the extension left in `chrome.storage.local` is removed when the side panel is opened |
 | **Browser (memory)** | Access token, email address, role and the conversation | While the side panel is open |
-| **Browser (`localStorage`)** | Light, dark or system theme | Until the extension is removed |
+| **Browser (`localStorage`)** | The user's choice of light or dark theme. Without a choice, the extension follows the computer's setting | Until the extension is removed |
 | **Firestore** `conversations` (Google Cloud project `ubf-chatbot`, europe-north1) | The user's email address and the conversation: the questions, with personal identity numbers and health information removed, and Alma's answers | Deleted in the nightly clean-up once 24 hours have passed since the last message, so normally within two days |
 | **Firestore** `userPermissions` (Google Cloud project `ubf-auth-api`, europe-north1) | The information about the user from MMD (see "What data is collected?"), kept as a cache | Fetched again when it is older than 5 minutes. Deleted in UBF Auth API's nightly clean-up when the user's record has not been updated for 24 hours |
+| **Firestore** `auth-sessions` (Google Cloud project `ubf-auth-api`, europe-north1) | For sign-in in the extension: the user's email address, Google account ID and session times, and, under a pseudonymous ID, membership in the Google Groups that decide the role | The session until 30 days after sign-in, and the group membership until 24 hours after it was last updated. They are then deleted automatically, normally within a day, and can be restored from backup for another 7 days |
 | **Cloud Logging** (project `ubf-chatbot`) | The interaction log for every question (see below), feedback, and technical events. When a message is sent: the sender's email address and the recipient's email address or phone number | 30 days |
 | **BigQuery** `chatbot_analytics` (Google Cloud project `ubf-data-platform`, EU) | A copy of the interaction log and the feedback | 12 months, then deleted automatically |
 | **Alma service (memory)** | Sound created for reading aloud | Up to 30 minutes |
@@ -84,7 +85,7 @@ The Google token is cached by Chrome (`chrome.identity`). Credentials for MMD, S
 | Service | Purpose | Data sent |
 |---------|---------|-----------|
 | **Google Identity (`chrome.identity`)** | Sign-in with Google Workspace | Handled by Chrome |
-| **UBF Auth API** (`auth.digitalsupport.nu`, Google Cloud) | Sign-in, role and permissions | Google token |
+| **UBF Auth API** (`auth.digitalsupport.nu`, Google Cloud) | Sign-in, role and permissions | Google token, and the refresh token when the session is renewed |
 | **Alma service** (`chatbot.digitalsupport.nu`, Google Cloud, europe-north1) | The backend for both clients | Token from UBF Auth API, questions, selected text, feedback, text to read aloud and confirmed message cards |
 | **Google Gemini** (Vertex AI, Google Cloud) | Writing answers | The question, the recent conversation history, the information about the user and what Alma has looked up. Alma uses Google's global endpoint, so Google may process the request outside the EU |
 | **Google Gemini text-to-speech** (Vertex AI, us-central1, USA) | Reading answers aloud | The text to read aloud |
@@ -94,8 +95,7 @@ The Google token is cached by Chrome (`chrome.identity`). Credentials for MMD, S
 | **Public sources** (for example Skolverket, SCB, Kolada, Libris and school meal menus) | Answering questions about public information | Search terms |
 | **UBF Messaging and Infobip** (Alma administrators only) | Delivering SMS and email that the user has confirmed | Recipient's name, phone number or email address, subject and text |
 | **Google speech recognition** (through Chrome) | Voice input | The user's speech |
-| **Google Fonts** (`fonts.googleapis.com`, `fonts.gstatic.com`) | Fonts in the extension | No user data. Google sees the user's IP address |
-| **Google Cloud Storage** (`storage.googleapis.com/ubf-school-logos`) | School logo in a PDF | The school code |
+| **Google Cloud Storage** (`storage.googleapis.com/ubf-school-logos`) | School logo in a PDF | The school's code or a shortened school name |
 | **Google Chat** (Google Chat app only) | Delivering messages | The user's messages and Alma's answers |
 
 All communication is encrypted via HTTPS. No data is sold or shared with other parties.
@@ -116,7 +116,6 @@ The extension does not request access to web page content, tabs, browsing histor
 The extension connects to the following addresses:
 - **`https://auth.digitalsupport.nu`:** UBF Auth API, for sign-in
 - **`https://chatbot.digitalsupport.nu`:** The Alma service
-- **`https://fonts.googleapis.com` and `https://fonts.gstatic.com`:** Google Fonts
 - **`https://storage.googleapis.com/ubf-school-logos`:** School logos for PDF export
 
 ## Access control

@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.7] - 2026-12-15
+
+### Fixar
+- Rätta integritetspolicyn för Alma (ubf-chatbot-clients) så att den stämmer med tillägget från och med 2.0.0: refresh-tokenet finns kvar när Chrome startas om, och sessionen upphör efter 7 dagar utan användning och senast 30 dagar från inloggningen. Tillägget har ingen utloggning, eftersom inloggningen följer Chrome-profilen. Google Fonts är borttaget ur tredje parter och adresserna, eftersom typsnittet ligger i tillägget. E-postadressen visas inte längre, bara förnamnet ur den. Temat sparas bara när användaren har valt ljust eller mörkt
+- Rätta röstinmatningen (texten hamnar i inmatningsfältet och skickas först när användaren skickar den), adressen till skolans logotyp (skolans kod eller ett förkortat skolnamn) och vad UBF Auth API tar emot (också refresh-tokenet). Lägg till Firestore-databasen `auth-sessions` i UBF Auth API, som sparar e-postadress, Google-id och sessionstider i högst 30 dagar och gruppmedlemskap i 24 timmar, i lagringstabellen
+
 ## [1.1.6] - 2026-12-12
 
 ### Fixar
