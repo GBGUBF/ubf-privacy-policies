@@ -1,6 +1,6 @@
 # Privacy Policy - Alma (UBF Chatbot)
 
-**Last updated:** December 15, 2026 (applies to the Chrome extension version 2.0.0 and later, and the Alma backend version 3.0.1 and later)
+**Last updated:** December 16, 2026 (applies to the Chrome extension version 2.0.0 and later, and the Alma backend version 3.3.0 and later)
 
 ## Overview
 
@@ -87,10 +87,10 @@ The Google token is cached by Chrome (`chrome.identity`). Credentials for MMD, S
 | **Google Identity (`chrome.identity`)** | Sign-in with Google Workspace | Handled by Chrome |
 | **UBF Auth API** (`auth.digitalsupport.nu`, Google Cloud) | Sign-in, role and permissions | Google token, and the refresh token when the session is renewed |
 | **Alma service** (`chatbot.digitalsupport.nu`, Google Cloud, europe-north1) | The backend for both clients | Token from UBF Auth API, questions, selected text, feedback, text to read aloud and confirmed message cards |
-| **Google Gemini** (Vertex AI, Google Cloud) | Writing answers | The question, the recent conversation history, the information about the user and what Alma has looked up. Alma uses Google's global endpoint, so Google may process the request outside the EU |
-| **Google Gemini text-to-speech** (Vertex AI, us-central1, USA) | Reading answers aloud | The text to read aloud |
-| **Google Cloud Data Loss Prevention** | Removing personal identity numbers and health information | Questions and log entries |
-| **Vertex AI Search** (Google Cloud) | Searching UBF's knowledge sources and documents | Search terms |
+| **Google Gemini** (Vertex AI, Google Cloud) | Writing answers | The question, the recent conversation history, the information about the user and what Alma has looked up. Alma uses Google's EU multi-region, where, according to Google, the processing takes place within the EU |
+| **Google Gemini text-to-speech** (Vertex AI, Google Cloud) | Reading answers aloud | The text to read aloud. Alma uses Google's EU multi-region, where, according to Google, the processing takes place within the EU |
+| **Google Cloud Data Loss Prevention** | Removing personal identity numbers and health information | Questions and log entries. Alma uses Google's global endpoint, so Google may process the data outside the EU |
+| **Vertex AI Search** (Google Cloud) | Searching UBF's knowledge sources and documents | Search terms. Searches in reference documents take place in the EU. Searches in websites and the schools' knowledge libraries use Google's global endpoint, so Google may process the search terms outside the EU |
 | **UBF MCP** and Göteborgs Stad's systems (MMD005, MMD006, UBF Data Platform, Google Workspace, ServiceNow) | Looking up information on behalf of the user | The user's email address, role and permissions, and the search terms |
 | **Public sources** (for example Skolverket, SCB, Kolada, Libris and school meal menus) | Answering questions about public information | Search terms |
 | **UBF Messaging and Infobip** (Alma administrators only) | Delivering SMS and email that the user has confirmed | Recipient's name, phone number or email address, subject and text |

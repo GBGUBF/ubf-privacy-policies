@@ -2,6 +2,12 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.1.9] - 2026-12-16
+
+### Fixar
+- Rätta platsuppgifterna i integritetspolicyn för Alma (ubf-chatbot-clients) så att de stämmer med backend från och med 3.3.0: Gemini och uppläsningen använder Googles EU-multiregion, där behandlingen enligt Google sker inom EU, i stället för global endpoint och us-central1 i USA
+- Lägg till att DLP och sökningen i webbplatser och skolornas kunskapsbibliotek (Vertex AI Search) använder Googles globala endpoint, så att Google kan behandla uppgifterna utanför EU, och att sökningen i referensdokument sker i EU
+
 ## [1.1.8] - 2026-12-15
 
 ### Fixar
