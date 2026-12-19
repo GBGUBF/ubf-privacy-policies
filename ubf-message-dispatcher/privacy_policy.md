@@ -1,12 +1,16 @@
 # Privacy Policy - UBF Utskick
 
-**Last updated:** December 9, 2026 (applies to version 1.23.1 and later)
+**Last updated:** December 19, 2026 (applies to version 1.26.0 and later)
+
+[På svenska](privacy_policy_sv.md)
 
 ## Overview
 
 UBF Utskick is a Chrome extension developed for Utbildningsförvaltningen Göteborgs Stad (UBF) that lets school staff send SMS and email messages to the students in a class. It opens in the Chrome side panel. The user chooses a school, a class and a channel (SMS or email), writes a message, and the extension sends one personalized message to each student who has a private mobile number or private email address registered in Göteborgs Stad's master data (MMD).
 
-The user can also send login details to new students, with a prefilled message text and a spreadsheet of usernames and passwords.
+The user can start from a message template. Templates are written by UBF's administrators, either for all schools or for one school.
+
+The user can also send login details to new students, with a spreadsheet of usernames and passwords and a login template written by UBF's administrators.
 
 Only staff with access to the school, as determined by UBF Auth API, can use the extension.
 
@@ -18,6 +22,9 @@ Only staff with access to the school, as determined by UBF Auth API, can use the
 
 **About schools and classes, from UBF Data API:**
 - School codes and names, and each school's classes (group name, group email address, description and number of members). No personal data
+
+**Message templates, from UBF's template service (`ubf-messaging-templates`):**
+- The templates shared by all schools and the templates for the chosen school: name and text per channel. Templates are written by UBF's administrators and contain no personal data, only placeholders such as `{förnamn}` (first name). Who wrote or changed a template is not sent to the extension
 
 **About the students in the chosen class, from Google Workspace (via UBF Shared Workspace API):**
 - Name and school email address of the class members. Only students become recipients; staff in the group are left out
@@ -36,7 +43,7 @@ Only staff with access to the school, as determined by UBF Auth API, can use the
 - No browsing history and no content from web pages. The extension has no host permissions and cannot read any web page
 - No cookies
 - No analytics. The extension has no Google Analytics or other usage statistics
-- No message texts in the send log
+- No message texts and no login details in the send log
 - No national identity numbers (personnummer)
 
 ## How is the data used?
@@ -44,8 +51,9 @@ Only staff with access to the school, as determined by UBF Auth API, can use the
 Data is used **only** for:
 - **Sign-in:** The extension gets a Google token through `chrome.identity` and exchanges it for a token from UBF Auth API (`auth.digitalsupport.nu`). Only that token is sent to the extension's Cloud Functions, never the Google token.
 - **Choosing recipients:** The school and class lists are shown in the side panel. When the user chooses a class, the Cloud Functions fetch the members' names and school email addresses, and look up the students' private mobile numbers and email addresses in MMD005 and MMD006. The result is shown in the side panel and is not stored by the backend.
-- **Sending:** For each student, the extension fills in the message (for example first name, last name, school and date, and in a login message the username, email address and password) and sends it through the Cloud Functions to Infobip, which delivers the SMS or email. SMS messages are sent with the sender name "UBF" followed by the school code, and email messages from `noreply@educ.goteborg.se`.
-- **Login details:** The spreadsheet is read only in the browser, and the file is never uploaded. Only the username, email address and password for each recipient are put into that recipient's message, which is sent to Infobip like any other message.
+- **Templates:** When the user chooses a school, the extension fetches, through its Cloud Functions, the templates shared by all schools and the templates for that school. Templates for other schools are never fetched. To do this, the Cloud Functions exchange the user's token at UBF Auth API (`auth.digitalsupport.nu`) for a short-lived token that can only read templates, and the template service checks the user's school access again. The user can choose a template as a starting point and edit the text before sending. Templates are kept in the browser's memory for about 10 minutes and are not saved in the browser. Template texts are not logged.
+- **Sending:** For each student, the extension fills in the message and the email subject (for example first name, last name, school and date) and sends it through the Cloud Functions to Infobip, which delivers the SMS or email. When login details are sent, the Cloud Functions fill in the message instead (see below). SMS messages are sent with the sender name "UBF" followed by the school code, and email messages from `noreply@educ.goteborg.se`.
+- **Login details:** The spreadsheet is read only in the browser, and the file is never uploaded. When the file has been validated, the user chooses a login template. Login templates are created only by UBF's administrators, and their text cannot be changed in the extension. For each recipient, the extension sends the template's ID and the recipient's name, username, email address and password to the Cloud Functions. The Cloud Functions fetch the template from the template service, fill in the details on the server and send the message to Infobip. The login details pass through the Cloud Functions, but they are not stored and are never logged: the logs contain only the template's ID, counts, status and error codes. Passwords are never shown in the side panel.
 - **Send report:** After sending, the user can download a PDF report with each recipient's name, the contact detail used and the status. The report is created in the browser and saved on the user's computer. It is not stored by the service.
 - **Daily limits:** Each user may send at most 500 SMS and 1,000 emails, and look up at most 2,000 students in MMD, per day.
 - **Send log:** Every message sent is logged (see below), for traceability and troubleshooting.
@@ -55,11 +63,11 @@ Data is used **only** for:
 | Storage | Data | Retention |
 |---------|------|-----------|
 | **Browser (`chrome.storage.local`)** | Refresh token from UBF Auth API | Until the session expires or the extension is removed |
-| **Browser (memory)** | Access token, school and class lists, recipients with private contact details, the spreadsheet's login details and the message | While the side panel is open |
+| **Browser (memory)** | Access token, school and class lists, templates, recipients with private contact details, the spreadsheet's login details and the message | While the side panel is open. Templates are fetched again after about 10 minutes |
 | **Browser (`localStorage`)** | Light or dark mode preference | Until the extension is removed |
-| **Firestore** `smsLogs` and `emailLogs` (Google Cloud project `ubf-message-dispatcher`) | One entry per message sent: the sender's email address, the SMS sender name or email sender address, the number of recipients, the time, Infobip's bulk ID (SMS), and the number of successful and failed deliveries (email). No message text and no recipient | 12 months, then deleted automatically |
+| **Firestore** `smsLogs` and `emailLogs` (Google Cloud project `ubf-message-dispatcher`) | One entry per message sent: the sender's email address, the SMS sender name or email sender address, the number of recipients, the time, Infobip's bulk ID (SMS), the number of successful and failed deliveries (email), and the login template's ID when login details were sent. No message text, no login details and no recipient | 12 months, then deleted automatically |
 | **Firestore** (same project, one document per user) | The user's email address and, per channel (SMS, email and MMD lookup), the number used today, the date and the time of the last update | The counters start over each day. The document is deleted automatically 12 months after its last update |
-| **Cloud Logging** | Events per request, with counts only. Recipients' addresses, phone numbers and message texts are not logged | According to the project's log retention |
+| **Cloud Logging** | Events per request, with counts, template IDs, status and error codes only. Recipients' addresses, phone numbers, login details, template texts and message texts are not logged | According to the project's log retention |
 
 About the send log:
 - The extension sends one message at a time, so each entry concerns one message. The entry records who sent it, how many and when, but not to whom or what.
@@ -67,7 +75,7 @@ About the send log:
 - Entries written before the change in December 2026 used to contain the first 150 characters of the message. That text was removed from all of them on 9 December 2026, and they were given an expiry time 12 months after they were written, so they are deleted automatically in the same way.
 - Only the project owner and the service's own service accounts can read the send log and the daily counters. The extension and the Cloud Functions never read the send log, and the extension cannot read Firestore.
 
-The Google token is cached by Chrome (`chrome.identity`). Contact details from MMD are not stored by the backend. Credentials for MMD, Infobip, UBF Data API and UBF Shared Workspace API are kept by the Cloud Functions and never reach the extension.
+The Google token is cached by Chrome (`chrome.identity`). Contact details from MMD and login details from the spreadsheet are not stored by the backend. Credentials for MMD, Infobip, UBF Data API and UBF Shared Workspace API are kept by the Cloud Functions and never reach the extension.
 
 ## Third parties
 
@@ -75,7 +83,9 @@ The Google token is cached by Chrome (`chrome.identity`). Contact details from M
 |---------|---------|-----------|
 | **Google Identity (`chrome.identity`)** | Sign-in with Google Workspace | Handled by Chrome |
 | **UBF Auth API** (`auth.digitalsupport.nu`, Google Cloud) | Authentication, role and school access | Google token |
-| **UBF Utskick Cloud Functions** (Google Cloud, europe-north1) | The extension's backend | Token from UBF Auth API, the chosen school and class, the students' school email addresses, and each message with recipient and text |
+| **UBF Utskick Cloud Functions** (Google Cloud, europe-north1) | The extension's backend | Token from UBF Auth API, the chosen school and class, the students' school email addresses, and each message with recipient and text. When login details are sent: the login template's ID and, per recipient, name, username, email address and password, which are never logged |
+| **UBF Auth API, token exchange** (`auth.digitalsupport.nu`, called by the Cloud Functions) | A short-lived token that can only read templates, including a login template when sending | The user's token for UBF Utskick and the Cloud Functions' own Google ID token |
+| **UBF template service** (`ubf-messaging-templates`, Google Cloud, europe-north1, called by the Cloud Functions) | Templates shared by all schools and the chosen school's templates | School code, a template ID when login details are sent, and the short-lived token, which carries the user's email address, role and schools. No login details and no recipients |
 | **UBF Data API** (Göteborgs Stad, called by the Cloud Functions) | School and class lists | School code |
 | **UBF Shared Workspace API** (Göteborgs Stad, called by the Cloud Functions) | Class members' names and school email addresses | Group email address, members' email addresses |
 | **MMD005 and MMD006** (Göteborgs Stad, called by the Cloud Functions) | Students' private mobile numbers and email addresses | Students' school email addresses, MMD person IDs |
@@ -96,11 +106,14 @@ The extension can only connect to the following addresses (`connect-src` in the 
 - **`https://auth.digitalsupport.nu`:** UBF Auth API, for sign-in
 - **`https://europe-north1-ubf-message-dispatcher.cloudfunctions.net`:** The extension's Cloud Functions
 
+The extension never connects to the template service directly. Templates are fetched by the Cloud Functions.
+
 ## Access control
 
 - The extension is restricted to staff
 - Authentication is handled via Google Workspace and UBF Auth API
 - Which schools a user can send to is controlled through Google Groups membership, and the Cloud Functions check it for every request
+- The template service checks the user's school access again, and only UBF's administrators can create or change templates
 
 ## Your rights
 
