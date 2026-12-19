@@ -2,6 +2,15 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.2.0] - 2026-12-19
+
+### Nya funktioner
+- Lägg till en svensk version av integritetspolicyn för UBF Utskick (ubf-message-dispatcher), `ubf-message-dispatcher/privacy_policy_sv.md`, med länkar mellan den svenska och den engelska versionen
+
+### Fixar
+- Rätta integritetspolicyn för UBF Utskick så att den stämmer med tillägget från och med 1.26.0: mallarna för SMS och e-post, som hämtas via tilläggets Cloud Functions från UBF:s mall-tjänst (`ubf-messaging-templates`, europe-north1), bara de gemensamma och den valda skolans, och tokenbytet hos UBF Auth API mot en kortlivad token som bara får läsa mallar. Inloggningsuppgifterna ur kalkylbladet sätts in i den valda inloggningsmallen av Cloud Functions på servern, i stället för av tillägget. De sparas inte och loggas aldrig, och loggarna har bara mallens id, antal, status och felkoder. "Prefilled message text" är borttaget
+- Lägg till tokenbytet och mall-tjänsten som mottagare, inloggningsmallens id i utskicksloggen och mallarna i webbläsarens minne i cirka 10 minuter
+
 ## [1.1.9] - 2026-12-16
 
 ### Fixar
