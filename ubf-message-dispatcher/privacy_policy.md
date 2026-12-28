@@ -1,6 +1,6 @@
 # Privacy Policy - UBF Utskick
 
-**Last updated:** December 19, 2026 (applies to version 1.26.0 and later)
+**Last updated:** December 28, 2026 (applies to version 1.26.0 and later)
 
 [På svenska](privacy_policy_sv.md)
 
@@ -55,7 +55,7 @@ Data is used **only** for:
 - **Sending:** For each student, the extension fills in the message and the email subject (for example first name, last name, school and date) and sends it through the Cloud Functions to Infobip, which delivers the SMS or email. When login details are sent, the Cloud Functions fill in the message instead (see below). SMS messages are sent with the sender name "UBF" followed by the school code, and email messages from `noreply@educ.goteborg.se`.
 - **Login details:** The spreadsheet is read only in the browser, and the file is never uploaded. When the file has been validated, the user chooses a login template. Login templates are created only by UBF's administrators, and their text cannot be changed in the extension. For each recipient, the extension sends the template's ID and the recipient's name, username, email address and password to the Cloud Functions. The Cloud Functions fetch the template from the template service, fill in the details on the server and send the message to Infobip. The login details pass through the Cloud Functions, but they are not stored and are never logged: the logs contain only the template's ID, counts, status and error codes. Passwords are never shown in the side panel.
 - **Send report:** After sending, the user can download a PDF report with each recipient's name, the contact detail used and the status. The report is created in the browser and saved on the user's computer. It is not stored by the service.
-- **Daily limits:** Each user may send at most 500 SMS and 1,000 emails, and look up at most 2,000 students in MMD, per day.
+- **Daily limits:** Each user may send at most 2,000 SMS and 2,000 emails, and look up at most 4,000 students in MMD, per day.
 - **Send log:** Every message sent is logged (see below), for traceability and troubleshooting.
 
 ## Where is data stored?

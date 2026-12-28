@@ -1,6 +1,6 @@
 # Integritetspolicy - UBF Utskick
 
-**Senast uppdaterad:** 19 december 2026 (gäller version 1.26.0 och senare)
+**Senast uppdaterad:** 28 december 2026 (gäller version 1.26.0 och senare)
 
 [In English](privacy_policy.md)
 
@@ -55,7 +55,7 @@ Data används **endast** för:
 - **Utskick:** För varje elev fyller tillägget i meddelandet och e-postens ämne (till exempel förnamn, efternamn, skola och datum) och skickar det via Cloud Functions till Infobip, som levererar SMS:et eller e-posten. Vid utskick av inloggningsuppgifter fyller Cloud Functions i meddelandet i stället (se nedan). SMS skickas med avsändarnamnet "UBF" följt av skolkoden, och e-post från `noreply@educ.goteborg.se`.
 - **Inloggningsuppgifter:** Kalkylbladet läses bara i webbläsaren, och filen laddas aldrig upp. När filen är validerad väljer användaren en inloggningsmall. Inloggningsmallarna skapas bara av UBF:s administratörer, och texten går inte att ändra i tillägget. För varje mottagare skickar tillägget mallens id och mottagarens namn, användarnamn, e-postadress och lösenord till Cloud Functions. Cloud Functions hämtar mallen från mall-tjänsten, sätter in uppgifterna på servern och skickar meddelandet till Infobip. Inloggningsuppgifterna passerar Cloud Functions, men de sparas inte och loggas aldrig: loggarna innehåller bara mallens id, antal, status och felkoder. Lösenorden visas aldrig i sidopanelen.
 - **Utskicksrapport:** Efter utskicket kan användaren ladda ner en PDF med varje mottagares namn, kontaktuppgiften som användes och status. Rapporten skapas i webbläsaren och sparas på användarens dator. Tjänsten sparar den inte.
-- **Dagsgränser:** Varje användare får skicka högst 500 SMS och 1 000 e-postmeddelanden, och slå upp högst 2 000 elever i MMD, per dag.
+- **Dagsgränser:** Varje användare får skicka högst 2 000 SMS och 2 000 e-postmeddelanden, och slå upp högst 4 000 elever i MMD, per dag.
 - **Utskickslogg:** Varje skickat meddelande loggas (se nedan), för spårbarhet och felsökning.
 
 ## Var lagras data?

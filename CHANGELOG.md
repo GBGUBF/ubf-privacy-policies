@@ -2,6 +2,11 @@
 
 Alla viktiga ändringar i detta projekt dokumenteras i denna fil.
 
+## [1.2.1] - 2026-12-28
+
+### Fixar
+- Rätta dagsgränserna i integritetspolicyn för UBF Utskick, på engelska och svenska, till 2 000 SMS, 2 000 e-postmeddelanden och 4 000 uppslag i MMD per användare och dag, som i Utskicks Functions 1.4.2 (ubf-message-dispatcher 1.26.7)
+
 ## [1.2.0] - 2026-12-19
 
 ### Nya funktioner
